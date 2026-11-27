@@ -73,6 +73,8 @@ a:hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
 .brand:hover { text-decoration: none; }
 .brand-mark { width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+/* A custom logo (LOGO_PATH) is shrunk to fit this box, keeping its shape. */
+.brand-logo { display: block; width: auto; height: auto; max-width: 220px; max-height: 56px; object-fit: contain; }
 .brand-mark circle { fill: var(--accent); stroke: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-size: 24px; font-weight: 700; letter-spacing: .02em; }
@@ -271,6 +273,7 @@ main.wrap { padding-top: 22px; padding-bottom: 12px; }
 @media (max-width: 760px) {
   .wrap { padding: 0 14px; }
   .brand-name { font-size: 21px; }
+  .brand-logo { max-width: 140px; max-height: 44px; }
   .facts { gap: 6px 18px; }
   .panel-head { padding: 12px 14px; }
   .filters { width: 100%; }

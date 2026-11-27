@@ -1,3 +1,10 @@
+xlx-observatory (0.4.0-1) stable; urgency=medium
+
+  * New LOGO_PATH setting: your own image in place of the header's radio
+    mark, shrunk to fit 220 x 56 pixels.
+
+ -- Jason McCormick <jason@mfamily.org>  Fri, 27 Nov 2026 12:30:00 -0500
+
 xlx-observatory (0.3.0-1) stable; urgency=medium
 
   * Firefly Logger's colors and logo, and a button to switch between

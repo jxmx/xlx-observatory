@@ -39,6 +39,7 @@ type Config struct {
 	ContactEmail    string
 	CustomText      string
 	BannerPath      string
+	LogoPath        string
 	NumberOfModules int
 	LastHeardLimit  int
 	NodesLimit      int
@@ -147,6 +148,8 @@ func (c *Config) set(section, k, v string) error {
 		c.CustomText = v
 	case "page.BANNER_PATH":
 		c.BannerPath = v
+	case "page.LOGO_PATH":
+		c.LogoPath = v
 	case "page.NUMBER_OF_MODULES":
 		c.NumberOfModules, err = intIn(v, 1, 26)
 	case "page.LASTHEARD_LIMIT":

@@ -56,6 +56,7 @@ func New(cfg *config.Config, st *state.State, version string) (*Server, error) {
 	s.mux.HandleFunc("GET /reflectors", s.reflectors)
 	s.mux.HandleFunc("GET /events", s.events)
 	s.mux.HandleFunc("GET /robots.txt", robots)
+	s.mux.HandleFunc("GET /logo", s.serveLogo)
 	return s, nil
 }
 
@@ -88,6 +89,7 @@ type page struct {
 	Active     string
 	Reflector  string
 	Version    string
+	Logo       string // non-empty: show the custom logo, this is its cache key
 	Started    time.Time
 	Live       bool
 	OnAir      []state.OnAir
@@ -106,6 +108,7 @@ func (s *Server) newPage(v state.View, active, title string) *page {
 		Title: title, Active: active, Reflector: "XLX reflector",
 		Started: v.Started, Live: v.Live, OnAir: v.OnAir,
 		CustomText: s.cfg.CustomText, Contact: s.cfg.ContactEmail, AppVersion: s.version,
+		Logo: s.logoVersion(),
 	}
 	if v.Snap != nil {
 		p.Reflector, p.Version = v.Snap.Reflector, v.Snap.Version
@@ -475,6 +478,45 @@ func safeURL(u string) string {
 
 // banner is the admin's HTML snippet shown above the users table. It is
 // read on each request, so edits show up without a restart.
+// Header logo: LOGO_PATH, if it is an image and not too big. Checked on
+// each page view, so a replaced file shows on the next reload.
+
+const maxLogoBytes = 1 << 20
+
+var logoTypes = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".webp": true, ".svg": true}
+
+// logo returns the logo file's details, or ok false to use the built-in mark.
+func (s *Server) logo() (fi os.FileInfo, ok bool) {
+	if s.cfg.LogoPath == "" || !logoTypes[strings.ToLower(path.Ext(s.cfg.LogoPath))] {
+		return nil, false
+	}
+	fi, err := os.Stat(s.cfg.LogoPath)
+	if err != nil || !fi.Mode().IsRegular() || fi.Size() > maxLogoBytes {
+		return nil, false
+	}
+	return fi, true
+}
+
+// logoVersion changes when the file does, so browsers fetch the new one.
+func (s *Server) logoVersion() string {
+	fi, ok := s.logo()
+	if !ok {
+		return ""
+	}
+	return strconv.FormatInt(fi.ModTime().Unix(), 36) + "-" + strconv.FormatInt(fi.Size(), 36)
+}
+
+func (s *Server) serveLogo(w http.ResponseWriter, r *http.Request) {
+	if _, ok := s.logo(); !ok {
+		http.NotFound(w, r)
+		return
+	}
+	// An SVG opened on its own mustn't run scripts.
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:")
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	http.ServeFile(w, r, s.cfg.LogoPath)
+}
+
 func (s *Server) banner() template.HTML {
 	if s.cfg.BannerPath == "" {
 		return ""

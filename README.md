@@ -46,6 +46,26 @@ It runs as the system user `xlx-observatory` and needs to read
 `/var/log/xlxd.xml`, `/run/xlxd/xlxd.pid` and `/etc/xlxd/xlxd.interlink`.
 All are world-readable in the xlxd package.
 
+## Your own logo
+
+The radio mark at the top left, next to the reflector name, can be your
+own image:
+
+1. Copy it into `/etc/xlx-observatory`, e.g. `logo.png`. PNG, JPEG, GIF,
+   WebP and SVG work, up to 1 MB. The service can't read files in
+   `/home`, and the file must be readable by the `xlx-observatory` user
+   (`chmod 644` is fine).
+2. Set `LOGO_PATH=/etc/xlx-observatory/logo.png` in the `[Page]` section
+   and restart: `systemctl restart xlx-observatory`.
+
+The logo is shrunk to fit a 220 × 56 pixel box, keeping its shape, so a
+tall image can't push the header out of line (on phones the box is
+140 × 44). A wide logo fills more of the box than a square one. For
+sharp edges on high-resolution screens, make the image up to twice the
+box (440 × 112) or use SVG. To change it later, replace the file and
+reload the page; no restart is needed. If the file is missing, too big
+or not an image type, the built-in mark is shown instead.
+
 ## Moving from the PHP dashboard
 
 1. **Keep the directory hash.** The PHP dashboard keeps the reflector's
