@@ -1,0 +1,10 @@
+/xlx-observatory/
+/.debhelper/
+/.gocache/
+/.gopath/
+/files
+/debhelper-build-stamp
+/*.substvars
+/*.debhelper
+/*.debhelper.log
+/changelog.save

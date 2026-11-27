@@ -1,0 +1,25 @@
+{{define "content"}}{{with .Data}}
+<section class="panel">
+  <div class="panel-head">
+    <h1>Reflectors</h1>
+    <p class="hint">Every reflector registered in the XLX directory{{if not .UpdatedAt.IsZero}}, as of {{ts .UpdatedAt}}{{end}}.</p>
+  </div>
+  {{if .Error}}<p class="alert">{{.Error}}</p>{{end}}
+  {{if .Rows}}
+  <table class="list">
+    <thead><tr><th class="num">#</th><th>Reflector</th><th>Country</th><th class="c">Status</th><th>Comment</th></tr></thead>
+    <tbody>
+    {{range .Rows}}
+    <tr>
+      <td class="num" data-label="#">{{.N}}</td>
+      <td class="call" data-label="Reflector">{{if .DashboardURL}}<a href="{{.DashboardURL}}" target="_blank" rel="noopener" title="Dashboard of {{.Name}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
+      <td data-label="Country">{{.Country}}</td>
+      <td class="c" data-label="Status">{{if .Up}}<span class="pill up">Up</span>{{else}}<span class="pill down">Down</span>{{end}}</td>
+      <td data-label="Comment">{{.Comment}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else if not .Error}}<p class="empty">Loading the reflector list…</p>{{end}}
+</section>
+{{end}}{{end}}

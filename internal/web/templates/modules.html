@@ -1,0 +1,25 @@
+{{define "content"}}
+<section class="panel">
+  <div class="panel-head"><h1>Modules</h1><p class="hint">How to reach each module from each mode.</p></div>
+  <table class="list modules-table">
+    <thead>
+      <tr><th class="c">Module</th><th>Name</th><th class="c">Users</th><th>DPlus</th><th>DExtra</th><th>DCS</th><th class="c">DMR</th><th class="c">YSF DG-ID</th></tr>
+    </thead>
+    <tbody>
+    {{range .Data}}
+    <tr>
+      <td class="c" data-label="Module"><span class="module-letter small">{{.Letter}}</span></td>
+      <td data-label="Name">{{if .Name}}{{.Name}}{{else}}<span class="muted">–</span>{{end}}</td>
+      <td class="c" data-label="Users">{{.Users}}</td>
+      <td class="mono" data-label="DPlus">{{.DPlus}}{{if .DPlusDTMF}}<span class="dtmf">{{.DPlusDTMF}}</span>{{end}}</td>
+      <td class="mono" data-label="DExtra">{{.DExtra}}{{if .DExtraDTMF}}<span class="dtmf">{{.DExtraDTMF}}</span>{{end}}</td>
+      <td class="mono" data-label="DCS">{{.DCS}}{{if .DCSDTMF}}<span class="dtmf">{{.DCSDTMF}}</span>{{end}}</td>
+      <td class="c mono" data-label="DMR">{{.DMR}}</td>
+      <td class="c mono" data-label="YSF DG-ID">{{.YSF}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  <p class="hint">D-Star columns show the URCALL to link, and below it the DTMF code.</p>
+</section>
+{{end}}

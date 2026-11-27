@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Version>2.7.0</Version>
+<XLX330  linked peers>
+<PEER>
+	<Callsign>XLX270</Callsign>
+	<IP>192.0.2.10</IP>
+	<LinkedModule>ACD</LinkedModule>
+	<Protocol>XLX</Protocol>
+	<ConnectTime>Friday Fri Nov 27 01:02:03 2026</ConnectTime>
+	<LastHeardTime>Friday Fri Nov 27 03:40:00 2026</LastHeardTime>
+</PEER>
+</XLX330  linked peers>
+<XLX330  linked nodes>
+<NODE>
+	<Callsign>KF0WSS  B</Callsign>
+	<IP>198.51.100.7</IP>
+	<LinkedModule>A</LinkedModule>
+	<Protocol>YSF</Protocol>
+	<ConnectTime>Friday Fri Nov 27 03:41:27 2026</ConnectTime>
+	<LastHeardTime>Friday Fri Nov 27 03:41:27 2026</LastHeardTime>
+</NODE>
+<NODE>
+	<Callsign>W8WKY   B</Callsign>
+	<IP>203.0.113.5</IP>
+	<LinkedModule>A</LinkedModule>
+	<Protocol>DCS</Protocol>
+	<ConnectTime>Saturday Sat Nov  7 03:42:20 2026</ConnectTime>
+	<LastHeardTime>Saturday Sat Nov  7 03:42:20 2026</LastHeardTime>
+</NODE>
+</XLX330  linked nodes>
+<XLX330  heard users>
+<STATION>
+	<Callsign>N8EI     / ID51</Callsign>
+	<Via node>W8WKY  B</Via node>
+	<On module>A</On module>
+	<Via peer>XLX330</Via peer>
+	<LastHeardTime>Friday Fri Nov 27 03:45:00 2026</LastHeardTime>
+</STATION>
+<STATION>
+	<Callsign>N8EI    </Callsign>
+	<Via node>KF0WSS B</Via node>
+	<On module>A</On module>
+	<Via peer>XLX330</Via peer>
+	<LastHeardTime>Friday Fri Nov 27 03:30:00 2026</LastHeardTime>
+</STATION>
+<STATION>
+	<Callsign>K8PJW   </Callsign>
+	<Via node>XLX270 A</Via node>
+	<On module>C</On module>
+	<Via peer>XLX270</Via peer>
+	<LastHeardTime>Friday Fri Nov 27 03:20:00 2026</LastHeardTime>
+</STATION>
+<STATION>
+	<Callsign>AB      </Callsign>
+	<Via node>X</Via node>
+	<On module>A</On module>
+	<Via peer>XLX330</Via peer>
+	<LastHeardTime>Friday Fri Nov 27 03:10:00 2026</LastHeardTime>
+</STATION>
+</XLX330  heard users>

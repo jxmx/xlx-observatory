@@ -1,0 +1,33 @@
+{{define "content"}}{{with .Data}}
+<section class="panel">
+  <div class="panel-head">
+    <h1>Repeaters &amp; nodes</h1>
+    <form class="filters" method="get" action="repeaters" role="search">
+      <input type="search" name="call" value="{{.Call}}" placeholder="Callsign" aria-label="Filter by callsign" autocomplete="off" spellcheck="false">
+      <input type="search" name="protocol" value="{{.Protocol}}" placeholder="Protocol" aria-label="Filter by protocol" autocomplete="off" spellcheck="false">
+      <input type="search" name="module" value="{{.Module}}" placeholder="Module" aria-label="Filter by module" autocomplete="off" maxlength="1" class="short">
+      <button type="submit">Filter</button>
+      {{if .Filtered}}<a class="clear" href="repeaters">Clear</a>{{end}}
+    </form>
+  </div>
+  {{if .Nodes}}
+  <table class="list">
+    <thead><tr><th class="num">#</th><th>Station</th><th>Band</th><th>Last heard</th><th>Linked for</th><th>Protocol</th><th class="c">Module</th>{{if .ShowIP}}<th>IP</th>{{end}}</tr></thead>
+    <tbody>
+    {{range .Nodes}}
+    <tr>
+      <td class="num" data-label="#">{{.N}}</td>
+      <td class="call" data-label="Station">{{flag .Callsign}}<a href="https://aprs.fi/{{.Name}}" target="_blank" rel="noopener">{{.Name}}</a></td>
+      <td data-label="Band">{{.Band}}</td>
+      <td data-label="Last heard">{{ts .LastHeard}}</td>
+      <td data-label="Linked for">{{since .ConnectTime}}</td>
+      <td data-label="Protocol"><span class="proto proto-{{lower .Protocol}}">{{.Protocol}}</span></td>
+      <td class="c" data-label="Module"><span class="mod">{{.LinkedModule}}</span></td>
+      {{if $.Data.ShowIP}}<td class="mono" data-label="IP">{{.IP}}</td>{{end}}
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="empty">{{if .Filtered}}No nodes match the filter.{{else}}No nodes linked.{{end}}</p>{{end}}
+</section>
+{{end}}{{end}}

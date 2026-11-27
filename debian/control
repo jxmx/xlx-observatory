@@ -1,0 +1,25 @@
+Source: xlx-observatory
+Section: hamradio
+Priority: optional
+Maintainer: Jason McCormick <jason@mfamily.org>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.24~)
+Standards-Version: 4.7.0
+Homepage: https://github.com/jxmx/xlx-observatory
+Vcs-Browser: https://github.com/jxmx/xlx-observatory
+Vcs-Git: https://github.com/jxmx/xlx-observatory.git
+Rules-Requires-Root: no
+
+Package: xlx-observatory
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, adduser
+Recommends: xlxd
+Suggests: nginx | apache2
+Description: web dashboard for the XLX multiprotocol reflector
+ xlx-observatory shows what an XLX reflector (xlxd) is doing: who was
+ heard and on which module, linked repeaters, hotspots and peers, how to
+ reach each module from each mode, and the other reflectors in the XLX
+ directory. Pages update live as stations go on and off the air.
+ .
+ It also registers the reflector with the XLX directory on a timer
+ ("calling home"). It serves the pages on a local port, for nginx or
+ Apache to publish.

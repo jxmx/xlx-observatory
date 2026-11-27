@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+	if ! getent passwd xlx-observatory >/dev/null; then
+		adduser --system --group --no-create-home --home /var/lib/xlx-observatory \
+			--shell /usr/sbin/nologin --gecos "XLX reflector dashboard" xlx-observatory
+	fi
+fi
+
+#DEBHELPER#
+
+exit 0

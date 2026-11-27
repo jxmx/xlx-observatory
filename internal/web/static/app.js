@@ -1,0 +1,111 @@
+// xlx-observatory: local times, running durations, and live updates.
+"use strict";
+
+(function () {
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // Times arrive as UTC; show them in the visitor's time zone.
+  function localTimes(root) {
+    for (const el of root.querySelectorAll("time[data-local]")) {
+      const d = new Date(el.getAttribute("datetime"));
+      if (isNaN(d)) continue;
+      el.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      el.title = d.toString();
+    }
+  }
+
+  function durations(root) {
+    const now = Date.now();
+    for (const el of root.querySelectorAll("[data-since]")) {
+      const t = Date.parse(el.getAttribute("data-since"));
+      if (isNaN(t)) continue;
+      let s = Math.max(0, Math.floor((now - t) / 1000));
+      const d = Math.floor(s / 86400);
+      s %= 86400;
+      el.textContent = `${d}d ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    }
+  }
+
+  // Say where the times come from.
+  function timeZoneNote() {
+    const el = document.getElementById("tz");
+    if (!el) return;
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const off = -new Date().getTimezoneOffset();
+    const sign = off >= 0 ? "+" : "−";
+    const utc = `UTC${sign}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`;
+    el.textContent = `Times are shown in your browser's time zone: ${zone ? zone + ", " : ""}${utc}.`;
+  }
+
+  // Live updates: the server says when something changed, and the page
+  // fetches itself again and swaps in the new content. Updates wait while
+  // someone is typing in a filter box.
+  let pending = false, busy = false, timer = 0;
+
+  function typing() {
+    const a = document.activeElement;
+    return a && a.matches && a.matches(".filters input");
+  }
+
+  async function refresh() {
+    if (typing()) { pending = true; return; }
+    if (busy) { pending = true; return; }
+    busy = true; pending = false;
+    try {
+      const res = await fetch(location.href, { headers: { "Accept": "text/html" }, cache: "no-store" });
+      if (!res.ok) return;
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      const fresh = doc.getElementById("app");
+      const app = document.getElementById("app");
+      if (!fresh || !app) return;
+      app.replaceWith(fresh);
+      document.title = doc.title;
+      localTimes(fresh);
+      durations(fresh);
+    } catch (e) {
+      // network hiccup: the next event or the fallback timer tries again
+    } finally {
+      busy = false;
+      if (pending) schedule();
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(refresh, 250);
+  }
+
+  document.addEventListener("focusout", (e) => {
+    if (pending && e.target.matches && e.target.matches(".filters input")) setTimeout(() => { if (!typing()) schedule(); }, 0);
+  });
+
+  function connect() {
+    if (!window.EventSource) {
+      setInterval(refresh, 10000);
+      return;
+    }
+    const es = new EventSource("events");
+    es.addEventListener("update", schedule);
+    es.addEventListener("onair", schedule);
+    // After a dropped connection, catch up on anything missed.
+    let wasDown = false;
+    es.onerror = () => { wasDown = true; };
+    es.onopen = () => { if (wasDown) { wasDown = false; schedule(); } };
+  }
+
+  // Pages left open in the background can wait; catch up on return.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+
+  function start() {
+    localTimes(document);
+    durations(document);
+    timeZoneNote();
+    setInterval(() => durations(document), 1000);
+    // A slow safety net in case an event was lost on the way.
+    setInterval(() => { if (!document.hidden) schedule(); }, 60000);
+    connect();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

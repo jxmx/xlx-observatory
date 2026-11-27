@@ -1,0 +1,16 @@
+# Apache: publish xlx-observatory, which listens on 127.0.0.1:8090.
+# Needs: a2enmod proxy proxy_http
+# Put these inside the <VirtualHost> for the dashboard's host name.
+
+ProxyPreserveHost On
+
+# Live updates: a long-lived stream, sent on as it arrives.
+ProxyPass        /events http://127.0.0.1:8090/events flushpackets=on timeout=3600
+ProxyPass        /       http://127.0.0.1:8090/
+ProxyPassReverse /       http://127.0.0.1:8090/
+
+# Under a path instead, e.g. https://example.org/xlx/ :
+#
+# ProxyPass        /xlx/events http://127.0.0.1:8090/events flushpackets=on timeout=3600
+# ProxyPass        /xlx/       http://127.0.0.1:8090/
+# ProxyPassReverse /xlx/       http://127.0.0.1:8090/

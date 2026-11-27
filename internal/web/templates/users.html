@@ -1,0 +1,46 @@
+{{define "content"}}{{with .Data}}
+{{if .Banner}}<div class="banner">{{.Banner}}</div>{{end}}
+<div class="users-layout">
+<section class="panel">
+  <div class="panel-head">
+    <h1>Last heard</h1>
+    <form class="filters" method="get" action="./" role="search">
+      <input type="search" name="call" value="{{.Call}}" placeholder="Callsign" aria-label="Filter by callsign" autocomplete="off" spellcheck="false">
+      <input type="search" name="module" value="{{.Module}}" placeholder="Module" aria-label="Filter by module" autocomplete="off" maxlength="1" class="short">
+      <button type="submit">Filter</button>
+      {{if .Filtered}}<a class="clear" href="./">Clear</a>{{end}}
+    </form>
+  </div>
+  {{if .Stations}}
+  <table class="list">
+    <thead><tr><th class="num">#</th><th>Callsign</th><th>Suffix</th><th>Via</th><th>Last heard</th><th class="c">Module</th></tr></thead>
+    <tbody>
+    {{range .Stations}}
+    <tr{{if .OnAir}} class="is-onair"{{end}}>
+      <td class="num" data-label="#">{{if .OnAir}}<span class="tx" title="On air">TX</span>{{else}}{{.N}}{{end}}</td>
+      <td class="call" data-label="Callsign">{{flag .Callsign}}<a href="https://www.qrz.com/db/{{.Callsign}}" target="_blank" rel="noopener">{{.Callsign}}</a> <a class="aprs" href="https://aprs.fi/{{.Callsign}}" target="_blank" rel="noopener" title="{{.Callsign}} on aprs.fi">APRS</a></td>
+      <td data-label="Suffix">{{.Suffix}}</td>
+      <td data-label="Via">{{.ViaNode}}{{if .Peer}} <span class="muted">/ {{.Peer}}</span>{{end}}</td>
+      <td data-label="Last heard">{{ts .LastHeard}}</td>
+      <td class="c" data-label="Module"><span class="mod">{{.Module}}</span></td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="empty">{{if .Filtered}}No stations match the filter.{{else}}No one heard yet.{{end}}</p>{{end}}
+</section>
+<section class="panel">
+  <div class="panel-head"><h2>Modules</h2></div>
+  {{if .Modules}}
+  <div class="modules">
+    {{range .Modules}}
+    <div class="module">
+      <div class="module-head"><span class="module-letter">{{.Letter}}</span>{{if .Name}}<span class="module-name">{{.Name}}</span>{{end}}<span class="count">{{len .Nodes}}</span></div>
+      <ul>{{range .Nodes}}<li><a href="https://aprs.fi/{{.}}" target="_blank" rel="noopener">{{.}}</a></li>{{end}}</ul>
+    </div>
+    {{end}}
+  </div>
+  {{else}}<p class="empty">No nodes linked.</p>{{end}}
+</section>
+</div>
+{{end}}{{end}}

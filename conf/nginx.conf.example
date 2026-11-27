@@ -1,0 +1,32 @@
+# nginx: publish xlx-observatory, which listens on 127.0.0.1:8090.
+# Put these inside your server { } block for the dashboard's host name.
+
+location / {
+    proxy_pass http://127.0.0.1:8090;
+    include proxy_params;
+}
+
+# Live updates: a long-lived stream that must not be buffered.
+location = /events {
+    proxy_pass http://127.0.0.1:8090;
+    include proxy_params;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_read_timeout 1h;
+}
+
+# To publish it under a path instead, e.g. https://example.org/xlx/ :
+#
+# location /xlx/ {
+#     proxy_pass http://127.0.0.1:8090/;
+#     include proxy_params;
+# }
+# location = /xlx/events {
+#     proxy_pass http://127.0.0.1:8090/events;
+#     include proxy_params;
+#     proxy_http_version 1.1;
+#     proxy_set_header Connection "";
+#     proxy_buffering off;
+#     proxy_read_timeout 1h;
+# }

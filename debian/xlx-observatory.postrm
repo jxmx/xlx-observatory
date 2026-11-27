@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+	# Holds the reflector's directory hash.
+	rm -rf /var/lib/xlx-observatory
+fi
+
+#DEBHELPER#
+
+exit 0

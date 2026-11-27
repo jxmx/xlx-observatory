@@ -1,0 +1,93 @@
+# xlx-observatory
+
+A web dashboard for the XLX multiprotocol amateur radio reflector,
+[xlxd](https://github.com/LX3JL/xlxd). It replaces the PHP dashboard
+that ships with xlxd with a single Go program and no PHP.
+
+- **Users:** who was heard, when, through which node or peer, and on
+  which module, with the nodes linked to each module.
+- **Repeaters & nodes:** linked repeaters, hotspots and dongles, with their
+  band, protocol and module.
+- **Peers:** linked reflectors, with links to their dashboards.
+- **Modules:** how to reach each module from D-Star (URCALL and DTMF), DMR
+  and YSF.
+- **Reflectors:** every reflector in the XLX directory, up or down.
+
+Pages update live: stations going on and off the air show within a moment,
+from xlxd's monitor. Times are shown in each visitor's own time zone, and
+the page says which one.
+
+The dashboard also registers the reflector with the XLX directory
+("calling home") on its own timer, whether or not anyone is viewing it.
+
+## Install
+
+On Debian 13 (trixie), from a package built with `make podman-deb`:
+
+    apt install ./xlx-observatory_0.1.0-1.deb13_amd64.deb
+
+Then:
+
+1. Edit `/etc/xlx-observatory/xlx-observatory.ini`. Every setting is
+   described there. The defaults match the xlxd Debian package's paths.
+2. Start it: `systemctl enable --now xlx-observatory`. It serves on
+   `127.0.0.1:8090`.
+3. Publish it with nginx or Apache. Example configurations are in
+   `/usr/share/doc/xlx-observatory/examples/`. Live updates use a
+   long-lived `/events` stream, which the proxy must not buffer; the
+   examples set that up.
+
+It runs as the system user `xlx-observatory` and needs to read
+`/var/log/xlxd.xml`, `/run/xlxd/xlxd.pid` and `/etc/xlxd/xlxd.interlink`.
+All are world-readable in the xlxd package.
+
+## Moving from the PHP dashboard
+
+1. **Keep the directory hash.** The PHP dashboard keeps the reflector's
+   private key for the XLX directory in `callinghome.php`. Point
+   `IMPORT_HASH_PATH` at that file (the default is
+   `/etc/xlxd/callinghome.php`). On first start with `ENABLE=1`,
+   xlx-observatory copies the key to
+   `/var/lib/xlx-observatory/callinghome.hash`, and the PHP file isn't
+   needed after that.
+2. Copy your settings over from `config.inc.php`: `ContactEmail`,
+   `CustomTXT`, `ModuleNames`, the IP display options, and the calling-home
+   country, comment, dashboard URL and override IP.
+3. Turn off the PHP dashboard's calling home, including any cron job that
+   loads `index.php?callhome=1`. Only one program should register the
+   reflector.
+4. Point the web server at xlx-observatory instead of PHP.
+
+The `users-banner.php` snippet becomes `BANNER_PATH`, an HTML file.
+
+What the PHP dashboard had and this one doesn't: the vnstat traffic page
+(vnstat 2 dropped the interface it used), the D-Star live iframe, and the
+live log page.
+
+## How it gets its data
+
+| Source | Used for |
+|---|---|
+| `/var/log/xlxd.xml` | Everything on the Users, Repeaters & nodes and Peers pages. xlxd rewrites it every 10 seconds; the dashboard checks for changes every 2. |
+| xlxd's JSON monitor, UDP 10001 | Who is on the air, as it happens. xlxd serves one monitor at a time. |
+| `/run/xlxd/xlxd.pid` and `/proc` | Service uptime |
+| `/etc/xlxd/xlxd.interlink` | XLX peerings, sent when calling home |
+| `xlxapi.rlx.lu` | The reflector list, and registering this reflector |
+
+## Building
+
+Needs Go 1.24 or later. There are no dependencies outside the standard
+library.
+
+    make build        # build/xlx-observatory
+    make test
+    make podman-deb   # Debian package, in ../_debs
+    make deb          # Debian package, in this environment
+
+`builder/localbuild.sh -a arm64` builds for another architecture under
+qemu.
+
+## License
+
+GPL-3.0-or-later. The callsign prefix table and the flag images come from
+the xlxd dashboard, also GPL-3.0.

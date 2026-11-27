@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# Build with the Debian Go toolchain only, offline: the program has no
+# dependencies outside the standard library.
+export GOTOOLCHAIN := local
+export GOPROXY := off
+export GOFLAGS := -trimpath -buildvcs=false -mod=readonly
+export GOCACHE := $(CURDIR)/debian/.gocache
+export GOPATH := $(CURDIR)/debian/.gopath
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -buildmode=pie -ldflags "-X main.version=$(DEB_VERSION_UPSTREAM)" \
+		-o build/xlx-observatory ./cmd/xlx-observatory
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	go test ./...
+endif
+
+override_dh_auto_install:
+
+override_dh_auto_clean:
+	rm -rf build debian/.gocache debian/.gopath
+
+# Don't start the service on install, so the admin can check the
+# settings first. On upgrade, debhelper restarts it if it's enabled.
+override_dh_installsystemd:
+	dh_installsystemd --no-enable
+
+# dwz can't read Go's compressed DWARF, and Go packages don't need it.
+override_dh_dwz:
