@@ -12,14 +12,14 @@
   </div>
   {{if .Nodes}}
   <table class="list">
-    <thead><tr><th class="num">#</th><th>Station</th><th>Band</th><th>Last heard</th><th>Linked for</th><th>Protocol</th><th class="c">Module</th>{{if .ShowIP}}<th>IP</th>{{end}}</tr></thead>
+    <thead><tr><th class="num">#</th><th>Station</th><th>Band</th><th>Last heard <span class="tz" data-tz>UTC</span></th><th>Linked for</th><th>Protocol</th><th class="c">Module</th>{{if .ShowIP}}<th>IP</th>{{end}}</tr></thead>
     <tbody>
     {{range .Nodes}}
     <tr>
       <td class="num" data-label="#">{{.N}}</td>
       <td class="call" data-label="Station">{{flag .Callsign}}<a href="https://aprs.fi/{{.Name}}" target="_blank" rel="noopener">{{.Name}}</a></td>
       <td data-label="Band">{{.Band}}</td>
-      <td data-label="Last heard">{{ts .LastHeard}}</td>
+      <td data-label="Last heard" data-tz="UTC">{{ts .LastHeard}}</td>
       <td data-label="Linked for">{{since .ConnectTime}}</td>
       <td data-label="Protocol"><span class="proto proto-{{lower .Protocol}}">{{.Protocol}}</span></td>
       <td class="c" data-label="Module"><span class="mod">{{.LinkedModule}}</span></td>

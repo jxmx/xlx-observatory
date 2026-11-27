@@ -46,10 +46,13 @@ All are world-readable in the xlxd package.
 1. **Keep the directory hash.** The PHP dashboard keeps the reflector's
    private key for the XLX directory in `callinghome.php`. Point
    `IMPORT_HASH_PATH` at that file (the default is
-   `/etc/xlxd/callinghome.php`). On first start with `ENABLE=1`,
-   xlx-observatory copies the key to
-   `/var/lib/xlx-observatory/callinghome.hash`, and the PHP file isn't
-   needed after that.
+   `/etc/xlxd/callinghome.php`). Installing the package copies the key to
+   `/etc/xlx-observatory/callinghome.hash`, and the PHP file isn't needed
+   after that. If there's no PHP file, a new key is made. Either way it's
+   in `/etc`, so back it up with the rest: a rebuilt reflector with a
+   different key can't register with the directory. If you install
+   xlx-observatory before the PHP file is in place, remove the new hash
+   file and run `dpkg-reconfigure xlx-observatory` to import it.
 2. Copy your settings over from `config.inc.php`: `ContactEmail`,
    `CustomTXT`, `ModuleNames`, the IP display options, and the calling-home
    country, comment, dashboard URL and override IP.

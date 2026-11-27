@@ -14,6 +14,26 @@
     }
   }
 
+  // The browser's time zone abbreviation (EST, CET), or a GMT offset
+  // where the locale has no abbreviation for it.
+  const zoneAbbr = (() => {
+    try {
+      const part = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" })
+        .formatToParts(new Date()).find((p) => p.type === "timeZoneName");
+      if (part) return part.value;
+    } catch (e) { /* old browser */ }
+    const off = -new Date().getTimezoneOffset();
+    return `UTC${off >= 0 ? "+" : "−"}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`;
+  })();
+
+  // Label time columns with the zone they're shown in.
+  function zoneHints(root) {
+    for (const el of root.querySelectorAll("[data-tz]")) {
+      if (el.matches("td")) el.setAttribute("data-tz", zoneAbbr);
+      else el.textContent = zoneAbbr;
+    }
+  }
+
   function durations(root) {
     const now = Date.now();
     for (const el of root.querySelectorAll("[data-since]")) {
@@ -61,6 +81,7 @@
       app.replaceWith(fresh);
       document.title = doc.title;
       localTimes(fresh);
+      zoneHints(fresh);
       durations(fresh);
     } catch (e) {
       // network hiccup: the next event or the fallback timer tries again
@@ -98,6 +119,7 @@
 
   function start() {
     localTimes(document);
+    zoneHints(document);
     durations(document);
     timeZoneNote();
     setInterval(() => durations(document), 1000);

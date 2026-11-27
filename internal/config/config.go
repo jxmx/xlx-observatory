@@ -82,7 +82,7 @@ func Default() *Config {
 		ModuleNames:           map[string]string{},
 		ServerURL:             "http://xlxapi.rlx.lu/api.php",
 		CallHomeInterval:      10 * time.Minute,
-		HashPath:              "/var/lib/xlx-observatory/callinghome.hash",
+		HashPath:              "/etc/xlx-observatory/callinghome.hash",
 		ImportHashPath:        "/etc/xlxd/callinghome.php",
 		ReflectorListInterval: 10 * time.Minute,
 	}

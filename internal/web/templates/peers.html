@@ -3,13 +3,13 @@
   <div class="panel-head"><h1>Peers</h1></div>
   {{if .Peers}}
   <table class="list">
-    <thead><tr><th class="num">#</th><th>Peer</th><th>Last heard</th><th>Linked for</th><th>Protocol</th><th>Modules</th>{{if .ShowIP}}<th>IP</th>{{end}}</tr></thead>
+    <thead><tr><th class="num">#</th><th>Peer</th><th>Last heard <span class="tz" data-tz>UTC</span></th><th>Linked for</th><th>Protocol</th><th>Modules</th>{{if .ShowIP}}<th>IP</th>{{end}}</tr></thead>
     <tbody>
     {{range .Peers}}
     <tr>
       <td class="num" data-label="#">{{.N}}</td>
       <td class="call" data-label="Peer">{{if .DashboardURL}}<a href="{{.DashboardURL}}" target="_blank" rel="noopener" title="Dashboard of {{.Callsign}}">{{.Callsign}}</a>{{else}}{{.Callsign}}{{end}}</td>
-      <td data-label="Last heard">{{ts .LastHeard}}</td>
+      <td data-label="Last heard" data-tz="UTC">{{ts .LastHeard}}</td>
       <td data-label="Linked for">{{since .ConnectTime}}</td>
       <td data-label="Protocol"><span class="proto proto-{{lower .Protocol}}">{{.Protocol}}</span></td>
       <td data-label="Modules"><span class="mod">{{.Modules}}</span></td>

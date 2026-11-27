@@ -10,9 +10,6 @@ Group=xlx-observatory
 ExecStart=/usr/bin/xlx-observatory -config /etc/xlx-observatory/xlx-observatory.ini
 Restart=on-failure
 RestartSec=5
-# /var/lib/xlx-observatory holds the directory hash
-StateDirectory=xlx-observatory
-StateDirectoryMode=0700
 
 NoNewPrivileges=yes
 CapabilityBoundingSet=

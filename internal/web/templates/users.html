@@ -13,7 +13,7 @@
   </div>
   {{if .Stations}}
   <table class="list">
-    <thead><tr><th class="num">#</th><th>Callsign</th><th>Suffix</th><th>Via</th><th>Last heard</th><th class="c">Module</th></tr></thead>
+    <thead><tr><th class="num">#</th><th>Callsign</th><th>Suffix</th><th>Via</th><th>Last heard <span class="tz" data-tz>UTC</span></th><th class="c">Module</th></tr></thead>
     <tbody>
     {{range .Stations}}
     <tr{{if .OnAir}} class="is-onair"{{end}}>
@@ -21,7 +21,7 @@
       <td class="call" data-label="Callsign">{{flag .Callsign}}<a href="https://www.qrz.com/db/{{.Callsign}}" target="_blank" rel="noopener">{{.Callsign}}</a> <a class="aprs" href="https://aprs.fi/{{.Callsign}}" target="_blank" rel="noopener" title="{{.Callsign}} on aprs.fi">APRS</a></td>
       <td data-label="Suffix">{{.Suffix}}</td>
       <td data-label="Via">{{.ViaNode}}{{if .Peer}} <span class="muted">/ {{.Peer}}</span>{{end}}</td>
-      <td data-label="Last heard">{{ts .LastHeard}}</td>
+      <td data-label="Last heard" data-tz="UTC">{{ts .LastHeard}}</td>
       <td class="c" data-label="Module"><span class="mod">{{.Module}}</span></td>
     </tr>
     {{end}}

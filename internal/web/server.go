@@ -375,7 +375,6 @@ func (s *Server) modules(w http.ResponseWriter, r *http.Request) {
 
 type reflectorRow struct {
 	callhome.Listed
-	N            int
 	Up           bool
 	DashboardURL string
 }
@@ -394,8 +393,8 @@ func (s *Server) reflectors(w http.ResponseWriter, r *http.Request) {
 		d.Error = "Couldn't update the reflector list: " + v.ReflectorErr.Error()
 	}
 	now := time.Now()
-	for i, l := range v.Reflectors {
-		d.Rows = append(d.Rows, reflectorRow{Listed: l, N: i + 1, Up: l.Up(now), DashboardURL: safeURL(l.DashboardURL)})
+	for _, l := range v.Reflectors {
+		d.Rows = append(d.Rows, reflectorRow{Listed: l, Up: l.Up(now), DashboardURL: safeURL(l.DashboardURL)})
 	}
 	p.Data = d
 	s.render(w, "reflectors", p)

@@ -1,10 +1,36 @@
 #!/bin/sh
 set -e
 
+CONF=/etc/xlx-observatory/xlx-observatory.ini
+
 if [ "$1" = "configure" ]; then
 	if ! getent passwd xlx-observatory >/dev/null; then
 		adduser --system --group --no-create-home --home /var/lib/xlx-observatory \
 			--shell /usr/sbin/nologin --gecos "XLX reflector dashboard" xlx-observatory
+	fi
+
+	# 0.1.0 kept the directory hash in /var/lib, which backups of /etc
+	# miss. Move it, if the settings point at the new place.
+	OLD=/var/lib/xlx-observatory/callinghome.hash
+	NEW=/etc/xlx-observatory/callinghome.hash
+	if [ -s "$OLD" ] && [ ! -e "$NEW" ] && ! grep -q '^[[:space:]]*HASH_PATH[[:space:]]*=[[:space:]]*/var/lib/' "$CONF"; then
+		mv "$OLD" "$NEW"
+	fi
+
+	# Create the directory hash (importing the PHP dashboard's, if there
+	# is one) so it exists, and gets backed up, before calling home is
+	# turned on. The service reads it but can't write to /etc.
+	if HASH=$(/usr/bin/xlx-observatory -config "$CONF" -init-hash); then
+		chown root:xlx-observatory "$HASH"
+		chmod 0640 "$HASH"
+		# A HASH_PATH elsewhere may be in a directory just made for it.
+		DIR=$(dirname "$HASH")
+		if [ "$DIR" != /etc/xlx-observatory ] && [ "$(stat -c %U:%a "$DIR")" = root:700 ]; then
+			chgrp xlx-observatory "$DIR"
+			chmod 0750 "$DIR"
+		fi
+	else
+		echo "xlx-observatory: couldn't create the directory hash; see above" >&2
 	fi
 fi
 

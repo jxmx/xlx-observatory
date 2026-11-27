@@ -2,7 +2,9 @@
 set -e
 
 if [ "$1" = "purge" ]; then
-	# Holds the reflector's directory hash.
+	# The reflector's directory hash (and, from 0.1.0, its old home).
+	rm -f /etc/xlx-observatory/callinghome.hash
+	rmdir --ignore-fail-on-non-empty /etc/xlx-observatory 2>/dev/null || true
 	rm -rf /var/lib/xlx-observatory
 fi
 

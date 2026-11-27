@@ -19,7 +19,7 @@
       <span class="brand-text"><span class="brand-name">{{.Reflector}}</span><span class="brand-sub">Multiprotocol reflector</span></span>
     </a>
     <dl class="facts">
-      {{if .Version}}<div><dt>Version</dt><dd>{{.Version}}</dd></div>{{end}}
+      {{if .Version}}<div><dt>XLXD version</dt><dd>{{.Version}}</dd></div>{{end}}
       <div><dt>Up</dt><dd>{{if .Started.IsZero}}<span class="down">not running</span>{{else}}{{since .Started}}{{end}}</dd></div>
       <div><dt>Updates</dt><dd>{{if .Live}}<span class="live" title="Live from the reflector's monitor"><span class="dot"></span>Live</span>{{else}}<span class="polling" title="The reflector's live monitor isn't answering; the page updates when the status file changes, every 10 seconds">Every 10 s</span>{{end}}</dd></div>
     </dl>

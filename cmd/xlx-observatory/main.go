@@ -29,6 +29,7 @@ var version = "dev"
 func main() {
 	cfgPath := flag.String("config", "/etc/xlx-observatory/xlx-observatory.ini", "settings file")
 	showVersion := flag.Bool("version", false, "print the version and exit")
+	initHash := flag.Bool("init-hash", false, "create the directory hash file if it's missing, print its path and exit")
 	flag.Parse()
 	if *showVersion {
 		fmt.Println(version)
@@ -39,6 +40,18 @@ func main() {
 	cfg, err := config.Load(*cfgPath)
 	if err != nil {
 		log.Fatal(err)
+	}
+
+	// The package runs this as root at install, so the hash exists before
+	// calling home is turned on and the service needn't write to /etc.
+	if *initHash {
+		_, source, err := callhome.LoadHash(cfg.HashPath, cfg.ImportHashPath)
+		if err != nil {
+			log.Fatalf("directory hash: %v", err)
+		}
+		log.Printf("directory hash %s", source)
+		fmt.Println(cfg.HashPath)
+		return
 	}
 
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
@@ -53,7 +66,7 @@ func main() {
 	if cfg.CallHomeEnable {
 		hash, source, err := callhome.LoadHash(cfg.HashPath, cfg.ImportHashPath)
 		if err != nil {
-			log.Fatalf("calling home: %v", err)
+			log.Fatalf("calling home: %v (as root, run: xlx-observatory -config %s -init-hash)", err, *cfgPath)
 		}
 		log.Printf("calling home every %s, directory hash %s", cfg.CallHomeInterval, source)
 		if cfg.DashboardURL == "" {
