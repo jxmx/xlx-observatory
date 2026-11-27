@@ -1,6 +1,15 @@
 # nginx: publish xlx-observatory, which listens on 127.0.0.1:8090.
 # Put these inside your server { } block for the dashboard's host name.
 
+# Let's Encrypt: answer HTTP-01 challenges from disk, not from the
+# dashboard, so certbot can issue and renew the certificate:
+#   certbot certonly --webroot -w /var/www/html -d xlx.example.org
+# Keep this in the port 80 server block too if that one redirects to https.
+location ^~ /.well-known/acme-challenge/ {
+    root /var/www/html;
+    default_type text/plain;
+}
+
 location / {
     proxy_pass http://127.0.0.1:8090;
     include proxy_params;
@@ -17,6 +26,8 @@ location = /events {
 }
 
 # To publish it under a path instead, e.g. https://example.org/xlx/ :
+# (/.well-known/ isn't proxied then, so certbot needs nothing extra, and
+# the dashboard's robots.txt isn't at the site root, so it isn't used.)
 #
 # location /xlx/ {
 #     proxy_pass http://127.0.0.1:8090/;

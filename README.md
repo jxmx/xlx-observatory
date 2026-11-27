@@ -35,7 +35,12 @@ Then:
 3. Publish it with nginx or Apache. Example configurations are in
    `/usr/share/doc/xlx-observatory/examples/`. Live updates use a
    long-lived `/events` stream, which the proxy must not buffer; the
-   examples set that up.
+   examples set that up. They also leave `/.well-known/acme-challenge/` to the web
+   server, so certbot's `--webroot` mode can issue and renew certificates.
+
+The dashboard serves a `robots.txt` that lets search engines index the
+front page, so the reflector can be found by name, and keeps them off
+the rest.
 
 It runs as the system user `xlx-observatory` and needs to read
 `/var/log/xlxd.xml`, `/run/xlxd/xlxd.pid` and `/etc/xlxd/xlxd.interlink`.

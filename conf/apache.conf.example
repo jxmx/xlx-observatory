@@ -4,12 +4,25 @@
 
 ProxyPreserveHost On
 
+# Let's Encrypt: answer HTTP-01 challenges from disk, not from the
+# dashboard, so certbot can issue and renew the certificate:
+#   certbot certonly --webroot -w /var/www/html -d xlx.example.org
+# The exclusion must come before the ProxyPass lines below. Keep this in
+# the port 80 VirtualHost too if that one redirects to https.
+ProxyPass /.well-known/acme-challenge/ !
+Alias /.well-known/acme-challenge/ /var/www/html/.well-known/acme-challenge/
+<Directory /var/www/html/.well-known/acme-challenge/>
+    Require all granted
+</Directory>
+
 # Live updates: a long-lived stream, sent on as it arrives.
 ProxyPass        /events http://127.0.0.1:8090/events flushpackets=on timeout=3600
 ProxyPass        /       http://127.0.0.1:8090/
 ProxyPassReverse /       http://127.0.0.1:8090/
 
 # Under a path instead, e.g. https://example.org/xlx/ :
+# (/.well-known/ isn't proxied then, so certbot needs nothing extra, and
+# the dashboard's robots.txt isn't at the site root, so it isn't used.)
 #
 # ProxyPass        /xlx/events http://127.0.0.1:8090/events flushpackets=on timeout=3600
 # ProxyPass        /xlx/       http://127.0.0.1:8090/

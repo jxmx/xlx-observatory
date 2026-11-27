@@ -34,6 +34,43 @@
     }
   }
 
+  // Light and dark. The page follows the browser's setting until the
+  // visitor picks the other one with the header button; picking the
+  // browser's own setting again goes back to following it. The <head>
+  // sets data-theme before the first paint, so there's no flash.
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const systemTheme = () => (systemDark.matches ? "dark" : "light");
+
+  function savedTheme() {
+    try {
+      const t = localStorage.getItem("theme");
+      return t === "light" || t === "dark" ? t : null;
+    } catch (e) { return null; }
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = savedTheme() || systemTheme();
+  }
+
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      if (next === systemTheme()) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch (e) { /* storage blocked: this page only */ }
+    document.documentElement.dataset.theme = next;
+  }
+
+  // The button is replaced on every live update, so listen on the document.
+  document.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest(".theme-toggle")) toggleTheme();
+  });
+  systemDark.addEventListener("change", applyTheme);
+
+  function showToggle(root) {
+    for (const b of root.querySelectorAll(".theme-toggle")) b.hidden = false;
+  }
+
   function durations(root) {
     const now = Date.now();
     for (const el of root.querySelectorAll("[data-since]")) {
@@ -82,6 +119,7 @@
       document.title = doc.title;
       localTimes(fresh);
       zoneHints(fresh);
+      showToggle(fresh);
       durations(fresh);
     } catch (e) {
       // network hiccup: the next event or the fallback timer tries again
@@ -120,6 +158,8 @@
   function start() {
     localTimes(document);
     zoneHints(document);
+    showToggle(document);
+    applyTheme();
     durations(document);
     timeZoneNote();
     setInterval(() => durations(document), 1000);

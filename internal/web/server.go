@@ -55,7 +55,18 @@ func New(cfg *config.Config, st *state.State, version string) (*Server, error) {
 	s.mux.HandleFunc("GET /modules", s.modules)
 	s.mux.HandleFunc("GET /reflectors", s.reflectors)
 	s.mux.HandleFunc("GET /events", s.events)
+	s.mux.HandleFunc("GET /robots.txt", robots)
 	return s, nil
+}
+
+// robots lets search engines index the front page, so the reflector can
+// be found by name, and keeps them out of everything else: the other
+// pages and filtered views are lists of callsigns that change by the
+// minute. /static/ stays open so the front page renders for them.
+func robots(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	fmt.Fprint(w, "User-agent: *\nAllow: /$\nAllow: /static/\nDisallow: /\n")
 }
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
