@@ -1,6 +1,8 @@
-xlx-observatory (0.4.1-1) UNRELEASED; urgency=medium
+xlx-observatory (1.0.0-1) stable; urgency=medium
 
-  * Add new style
+  * Apply the Packet Warriors Carbon & Signal design system.
+  * Bundle the design tokens, XLX Observatory artwork and IBM Plex fonts
+    for fully self-hosted rendering.
 
  -- Helium <jason@mfamily.org>  Sat, 28 Nov 2026 21:56:33 -0500
 

@@ -24,7 +24,7 @@ The dashboard also registers the reflector with the XLX directory
 
 On Debian 13 (trixie), from a package built with `make podman-deb`:
 
-    apt install ./xlx-observatory_0.1.0-1.deb13_amd64.deb
+    apt install ./xlx-observatory_1.0.0-1.deb13_amd64.deb
 
 Then:
 
