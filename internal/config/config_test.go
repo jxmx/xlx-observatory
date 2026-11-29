@@ -16,6 +16,9 @@ listen = 127.0.0.1:9000
 [Page]
 NODES_IP=last2
 LASTHEARD_LIMIT=25
+HEADER_LOGO_PATH=/etc/xlx-observatory/club.svg
+HEADER_NAME=Example Radio Club
+CUSTOM_CSS_PATH=
 ; another comment
 [Modules]
 A=International
@@ -36,6 +39,9 @@ INTERVAL=900
 	}
 	if !c.CallHomeEnable || c.CallHomeInterval != 15*time.Minute {
 		t.Errorf("callhome %v %v", c.CallHomeEnable, c.CallHomeInterval)
+	}
+	if c.HeaderLogoPath != "/etc/xlx-observatory/club.svg" || c.HeaderName != "Example Radio Club" || c.CustomCSSPath != "" {
+		t.Errorf("header %q %q %q", c.HeaderLogoPath, c.HeaderName, c.CustomCSSPath)
 	}
 	if c.XMLPath != "/var/log/xlxd.xml" {
 		t.Errorf("default lost: %q", c.XMLPath)

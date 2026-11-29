@@ -56,7 +56,9 @@ func New(cfg *config.Config, st *state.State, version string) (*Server, error) {
 	s.mux.HandleFunc("GET /reflectors", s.reflectors)
 	s.mux.HandleFunc("GET /events", s.events)
 	s.mux.HandleFunc("GET /robots.txt", robots)
-	s.mux.HandleFunc("GET /logo", s.serveLogo)
+	s.mux.HandleFunc("GET /logo", s.serveImage(func() string { return s.cfg.LogoPath }))
+	s.mux.HandleFunc("GET /header-logo", s.serveImage(func() string { return s.cfg.HeaderLogoPath }))
+	s.mux.HandleFunc("GET /custom.css", s.serveCustomCSS)
 	return s, nil
 }
 
@@ -90,6 +92,9 @@ type page struct {
 	Reflector  string
 	Version    string
 	Logo       string // non-empty: show the custom logo, this is its cache key
+	HeaderLogo string // same, for HEADER_LOGO_PATH
+	HeaderName string // HEADER_NAME; empty: the XLX Observatory wordmark
+	CustomCSS  string // same, for CUSTOM_CSS_PATH
 	Started    time.Time
 	Live       bool
 	OnAir      []state.OnAir
@@ -108,7 +113,10 @@ func (s *Server) newPage(v state.View, active, title string) *page {
 		Title: title, Active: active, Reflector: "XLX reflector",
 		Started: v.Started, Live: v.Live, OnAir: v.OnAir,
 		CustomText: s.cfg.CustomText, Contact: s.cfg.ContactEmail, AppVersion: s.version,
-		Logo: s.logoVersion(),
+		Logo:       fileVersion(s.cfg.LogoPath, imageTypes, maxLogoBytes),
+		HeaderLogo: fileVersion(s.cfg.HeaderLogoPath, imageTypes, maxLogoBytes),
+		HeaderName: s.cfg.HeaderName,
+		CustomCSS:  fileVersion(s.cfg.CustomCSSPath, cssTypes, maxCSSBytes),
 	}
 	if v.Snap != nil {
 		p.Reflector, p.Version = v.Snap.Reflector, v.Snap.Version
@@ -476,47 +484,70 @@ func safeURL(u string) string {
 	return ""
 }
 
-// banner is the admin's HTML snippet shown above the users table. It is
-// read on each request, so edits show up without a restart.
-// Header logo: LOGO_PATH, if it is an image and not too big. Checked on
-// each page view, so a replaced file shows on the next reload.
+// Admin files: LOGO_PATH, HEADER_LOGO_PATH and CUSTOM_CSS_PATH. Each is
+// checked on each page view, so a replaced file shows on the next
+// reload, and is left out of the page if it is missing, too big or of
+// the wrong type.
 
-const maxLogoBytes = 1 << 20
+const (
+	maxLogoBytes = 1 << 20
+	maxCSSBytes  = 256 << 10
+)
 
-var logoTypes = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".webp": true, ".svg": true}
+var (
+	imageTypes = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".webp": true, ".svg": true}
+	cssTypes   = map[string]bool{".css": true}
+)
 
-// logo returns the logo file's details, or ok false to use the built-in mark.
-func (s *Server) logo() (fi os.FileInfo, ok bool) {
-	if s.cfg.LogoPath == "" || !logoTypes[strings.ToLower(path.Ext(s.cfg.LogoPath))] {
+// adminFile returns the file's details, or ok false if it can't be used.
+func adminFile(p string, types map[string]bool, max int64) (fi os.FileInfo, ok bool) {
+	if p == "" || !types[strings.ToLower(path.Ext(p))] {
 		return nil, false
 	}
-	fi, err := os.Stat(s.cfg.LogoPath)
-	if err != nil || !fi.Mode().IsRegular() || fi.Size() > maxLogoBytes {
+	fi, err := os.Stat(p)
+	if err != nil || !fi.Mode().IsRegular() || fi.Size() > max {
 		return nil, false
 	}
 	return fi, true
 }
 
-// logoVersion changes when the file does, so browsers fetch the new one.
-func (s *Server) logoVersion() string {
-	fi, ok := s.logo()
+// fileVersion changes when the file does, so browsers fetch the new one.
+// It is empty when the file can't be used.
+func fileVersion(p string, types map[string]bool, max int64) string {
+	fi, ok := adminFile(p, types, max)
 	if !ok {
 		return ""
 	}
 	return strconv.FormatInt(fi.ModTime().Unix(), 36) + "-" + strconv.FormatInt(fi.Size(), 36)
 }
 
-func (s *Server) serveLogo(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.logo(); !ok {
+func (s *Server) serveImage(file func() string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		p := file()
+		if _, ok := adminFile(p, imageTypes, maxLogoBytes); !ok {
+			http.NotFound(w, r)
+			return
+		}
+		// An SVG opened on its own mustn't run scripts.
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		http.ServeFile(w, r, p)
+	}
+}
+
+func (s *Server) serveCustomCSS(w http.ResponseWriter, r *http.Request) {
+	p := s.cfg.CustomCSSPath
+	if _, ok := adminFile(p, cssTypes, maxCSSBytes); !ok {
 		http.NotFound(w, r)
 		return
 	}
-	// An SVG opened on its own mustn't run scripts.
-	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:")
+	w.Header().Set("Content-Type", "text/css; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=86400")
-	http.ServeFile(w, r, s.cfg.LogoPath)
+	http.ServeFile(w, r, p)
 }
 
+// banner is the admin's HTML snippet shown above the users table. It is
+// read on each request, so edits show up without a restart.
 func (s *Server) banner() template.HTML {
 	if s.cfg.BannerPath == "" {
 		return ""

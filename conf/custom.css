@@ -1,0 +1,198 @@
+/*
+ * custom.css - your own colors for the dashboard
+ *
+ * This file is loaded after the dashboard's built-in styles, so anything
+ * set here wins. Everything below is commented out: as shipped, the file
+ * changes nothing. Each setting is on a line of its own, wrapped in a
+ * comment: delete the opening slash-star and the closing star-slash on
+ * that line and change the value to use it. The selector lines ({ and })
+ * are already active and harmless while everything in them is off.
+ *
+ * Changes show on the next page reload; no restart is needed. (Browsers
+ * fetch the file again whenever it changes.) Point CUSTOM_CSS_PATH in
+ * xlx-observatory.ini somewhere else, or leave it empty, to turn it off.
+ * The file must end in .css, be 256 KB at most and be readable by the
+ * xlx-observatory user.
+ *
+ * Package upgrades keep your edits: dpkg asks before replacing a
+ * changed file in /etc.
+ *
+ *
+ * HOW THE COLORS WORK
+ *
+ * The pages take every color from CSS custom properties ("variables")
+ * named --pw-*. Change a variable and everything that uses it follows.
+ * There are two kinds:
+ *
+ *   Brand colors, --pw-brand-*: the fixed palette, the same in light
+ *   and dark. The header's bottom rule and the red "XLX" of the header
+ *   wordmark use --pw-brand-signal directly. (Logo images, and the
+ *   XLX Observatory and Packet Warriors marks in the footer, keep their
+ *   own colors.)
+ *
+ *   Theme colors, everything else: background, text, borders, buttons,
+ *   status colors. These have one value for the light theme and another
+ *   for the dark one, so set them in both the light and dark blocks. Visitors switch
+ *   between light and dark with the button at the top right; until
+ *   they do, the browser's setting decides.
+ *
+ * Use any CSS color: #RRGGBB, rgb(), hsl(), or a name like teal. Keep
+ * text readable: aim for a contrast of at least 4.5:1 between
+ * --pw-text / --pw-muted and the backgrounds they sit on (any online
+ * "contrast checker" will tell you).
+ *
+ * Some variables also come as a "-rgb" twin (e.g. --pw-primary-rgb:
+ * 193, 39, 53) for see-through tints. The dashboard itself doesn't use
+ * them, so you can ignore them.
+ */
+
+
+/* ------------------------------------------------------------------------
+ * 1. Brand colors (both themes)
+ * --------------------------------------------------------------------- */
+
+:root {
+  /* --pw-brand-signal: #C12735; */          /* Header rule, "XLX" of the header name */
+}
+
+
+/* ------------------------------------------------------------------------
+ * 2. Light theme
+ *
+ * Matches the light theme whether it was picked by the button or by the
+ * browser, and browsers with JavaScript turned off. The values shown
+ * are the built-in ones.
+ * --------------------------------------------------------------------- */
+
+:root[data-pw-theme="light"],
+:root:not([data-pw-theme]) {
+  /* --pw-canvas: #F2EFE9; */                /* Page background, every other table row */
+  /* --pw-surface: #FFFCF7; */               /* Header, footer, panels and tables */
+  /* --pw-raised: #E1DED5; */                /* Panel and table headings, counters */
+  /* --pw-inset: #F8F5EF; */                 /* Text boxes, module cards */
+  /* --pw-hover: #EEEAE1; */                 /* Table row under the mouse */
+
+  /* --pw-text: #272620; */                  /* Body text */
+  /* --pw-muted: #615F56; */                 /* Labels, hints, secondary text */
+  /* --pw-link: #A52C36; */                  /* Links */
+  /* --pw-border: #CBC7BD; */                /* Lines between rows, around panels */
+  /* --pw-control-border: #817D72; */        /* Outline of buttons and text boxes */
+  /* --pw-focus: #A52C36; */                 /* Keyboard focus ring */
+
+  /* --pw-primary: #C12735; */               /* Buttons, module letters, current tab */
+  /* --pw-on-primary: #FFFFFF; */            /* Text on those */
+  /* --pw-primary-hover: #A51F2C; */         /* Button under the mouse */
+  /* --pw-primary-active: #861E28; */        /* Button being pressed */
+
+  /* --pw-selection: #EFD8D7; */             /* Selected text, module badges */
+  /* --pw-on-selection: #272620; */          /* Text on those */
+
+  /* --pw-success: #186950; */               /* "Live", reflector "Up" */
+  /* --pw-success-bg: #DFEDE6; */            /* Background of "Up" */
+  /* --pw-warning: #785018; */               /* "Every 10 s" (monitor not answering) */
+  /* --pw-danger: #A52C36; */                /* On air, "Down", errors */
+  /* --pw-danger-bg: #F2DDDD; */             /* On-air strip and rows, error boxes */
+}
+
+
+/* ------------------------------------------------------------------------
+ * 3. Dark theme
+ *
+ * Two copies of the same list. The first is the dark theme picked by the
+ * button (or by the browser, once the page's script has run); the second
+ * covers browsers with JavaScript turned off that prefer dark. Change
+ * both the same way, and keep the selectors as they are: they are
+ * written to outrank the built-in ones.
+ * --------------------------------------------------------------------- */
+
+:root[data-pw-theme="dark"] {
+  /* --pw-canvas: #171715; */                /* Page background, every other table row */
+  /* --pw-surface: #22221F; */               /* Header, footer, panels and tables */
+  /* --pw-raised: #2E2E2A; */                /* Panel and table headings, counters */
+  /* --pw-inset: #141412; */                 /* Text boxes, module cards */
+  /* --pw-hover: #30302C; */                 /* Table row under the mouse */
+
+  /* --pw-text: #E8E6DF; */                  /* Body text */
+  /* --pw-muted: #ADA99F; */                 /* Labels, hints, secondary text */
+  /* --pw-link: #D8D4C9; */                  /* Links */
+  /* --pw-border: #484840; */                /* Lines between rows, around panels */
+  /* --pw-control-border: #7A7971; */        /* Outline of buttons and text boxes */
+  /* --pw-focus: #DAB16B; */                 /* Keyboard focus ring */
+
+  /* --pw-primary: #C12735; */               /* Buttons, module letters, current tab */
+  /* --pw-on-primary: #FFFFFF; */            /* Text on those */
+  /* --pw-primary-hover: #D32939; */         /* Button under the mouse */
+  /* --pw-primary-active: #A82330; */        /* Button being pressed */
+
+  /* --pw-selection: #48272A; */             /* Selected text, module badges */
+  /* --pw-on-selection: #E8E6DF; */          /* Text on those */
+
+  /* --pw-success: #50B39A; */               /* "Live", reflector "Up" */
+  /* --pw-success-bg: #1C332D; */            /* Background of "Up" */
+  /* --pw-warning: #DAB16B; */               /* "Every 10 s" (monitor not answering) */
+  /* --pw-danger: #F1989C; */                /* On air, "Down", errors */
+  /* --pw-danger-bg: #3C2225; */             /* On-air strip and rows, error boxes */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-pw-theme]):not([data-bs-theme]):not([data-md-color-scheme]) {
+    /* --pw-canvas: #171715; */              /* Page background, every other table row */
+    /* --pw-surface: #22221F; */             /* Header, footer, panels and tables */
+    /* --pw-raised: #2E2E2A; */              /* Panel and table headings, counters */
+    /* --pw-inset: #141412; */               /* Text boxes, module cards */
+    /* --pw-hover: #30302C; */               /* Table row under the mouse */
+
+    /* --pw-text: #E8E6DF; */                /* Body text */
+    /* --pw-muted: #ADA99F; */               /* Labels, hints, secondary text */
+    /* --pw-link: #D8D4C9; */                /* Links */
+    /* --pw-border: #484840; */              /* Lines between rows, around panels */
+    /* --pw-control-border: #7A7971; */      /* Outline of buttons and text boxes */
+    /* --pw-focus: #DAB16B; */               /* Keyboard focus ring */
+
+    /* --pw-primary: #C12735; */             /* Buttons, module letters, current tab */
+    /* --pw-on-primary: #FFFFFF; */          /* Text on those */
+    /* --pw-primary-hover: #D32939; */       /* Button under the mouse */
+    /* --pw-primary-active: #A82330; */      /* Button being pressed */
+
+    /* --pw-selection: #48272A; */           /* Selected text, module badges */
+    /* --pw-on-selection: #E8E6DF; */        /* Text on those */
+
+    /* --pw-success: #50B39A; */             /* "Live", reflector "Up" */
+    /* --pw-success-bg: #1C332D; */          /* Background of "Up" */
+    /* --pw-warning: #DAB16B; */             /* "Every 10 s" (monitor not answering) */
+    /* --pw-danger: #F1989C; */              /* On air, "Down", errors */
+    /* --pw-danger-bg: #3C2225; */           /* On-air strip and rows, error boxes */
+  }
+}
+
+
+/* ------------------------------------------------------------------------
+ * 4. Example: a blue club color
+ *
+ * A complete, small change to copy from: it recolors the header rule,
+ * buttons, current tab, links and module letters in both themes, and
+ * leaves the rest alone. Copy these values into sections 1 to 3 above
+ * and uncomment them there.
+ *
+ *   all:   --pw-brand-signal: #1F5FA8;
+ *
+ *   light: --pw-primary: #1F5FA8;        dark: --pw-primary: #2F74C4;
+ *          --pw-primary-hover: #194E8A;        --pw-primary-hover: #3D84D6;
+ *          --pw-primary-active: #123B69;       --pw-primary-active: #2763A8;
+ *          --pw-link: #1F5FA8;                 --pw-link: #9CC3EE;
+ *          --pw-focus: #1F5FA8;                --pw-focus: #9CC3EE;
+ *          --pw-selection: #D6E3F3;            --pw-selection: #1E3550;
+ * --------------------------------------------------------------------- */
+
+
+/* ------------------------------------------------------------------------
+ * 5. Beyond colors
+ *
+ * Any other CSS works here too, aimed at the page's class names (your
+ * browser's "Inspect" menu item shows them). Class names may change
+ * between releases; the --pw-* variables above are the stable part.
+ * For example:
+ *
+ *   .header-name { font-weight: 600; }     the HEADER_NAME text
+ *   .header-logo { max-height: 48px; }     the HEADER_LOGO_PATH image
+ * --------------------------------------------------------------------- */

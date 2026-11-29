@@ -40,6 +40,9 @@ type Config struct {
 	CustomText      string
 	BannerPath      string
 	LogoPath        string
+	HeaderLogoPath  string
+	HeaderName      string
+	CustomCSSPath   string
 	NumberOfModules int
 	LastHeardLimit  int
 	NodesLimit      int
@@ -80,6 +83,7 @@ func Default() *Config {
 		NodesIPMode:           IPFull,
 		PeersIPMode:           IPFull,
 		MaskChar:              "*",
+		CustomCSSPath:         "/etc/xlx-observatory/custom.css",
 		ModuleNames:           map[string]string{},
 		ServerURL:             "http://xlxapi.rlx.lu/api.php",
 		CallHomeInterval:      10 * time.Minute,
@@ -150,6 +154,12 @@ func (c *Config) set(section, k, v string) error {
 		c.BannerPath = v
 	case "page.LOGO_PATH":
 		c.LogoPath = v
+	case "page.HEADER_LOGO_PATH":
+		c.HeaderLogoPath = v
+	case "page.HEADER_NAME":
+		c.HeaderName = v
+	case "page.CUSTOM_CSS_PATH":
+		c.CustomCSSPath = v
 	case "page.NUMBER_OF_MODULES":
 		c.NumberOfModules, err = intIn(v, 1, 26)
 	case "page.LASTHEARD_LIMIT":

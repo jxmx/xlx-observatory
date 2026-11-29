@@ -147,6 +147,24 @@ a:hover { text-decoration-thickness: 2px; }
 
 .product-wordmark b { color: var(--pw-brand-signal); }
 
+/* HEADER_NAME: the site's own name in place of the XLX Observatory
+   wordmark. It may be long, so it wraps rather than being cut off. */
+.header-name {
+  max-width: 18rem;
+  white-space: normal;
+}
+
+/* HEADER_LOGO_PATH: the site's own mark in place of the product symbol. */
+.header-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 160px;
+  max-height: 40px;
+  flex: none;
+  object-fit: contain;
+}
+
 .identity-rule {
   width: 1px;
   height: 44px;
@@ -724,6 +742,33 @@ main:focus { outline: none; }
   padding-block: var(--pw-space-3);
 }
 
+/* The footer marks credit the software, so they keep their own red
+   whatever a site's custom.css does to --pw-brand-signal. */
+.foot-brands {
+  --pw-brand-signal: #C12735;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pw-space-3) var(--pw-space-5);
+}
+
+.xo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pw-space-2);
+  color: var(--pw-text);
+  font-size: var(--pw-size-sm);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.foot a.xo-brand { color: var(--pw-text); }
+.xo-brand:hover { text-decoration: none; }
+.xo-brand b { color: var(--pw-brand-signal); }
+.xo-symbol { width: 28px; height: 28px; }
+
 .pw-brand { gap: var(--pw-space-2); font-size: var(--pw-size-sm); font-weight: 700; letter-spacing: -.025em; }
 .pw-brand b { color: var(--pw-brand-signal); }
 .pw-symbol { width: 34px; height: auto; flex: none; }
@@ -745,6 +790,8 @@ main:focus { outline: none; }
   .identity { width: 100%; align-items: flex-start; }
   .product-symbol { width: 34px; height: 34px; }
   .product-wordmark { font-size: var(--pw-size-lg); }
+  .header-name { max-width: calc(100vw - 110px); }
+  .header-logo { max-width: 110px; max-height: 34px; }
   .identity-rule { height: 38px; }
   .brand-logo { max-width: 140px; max-height: 44px; }
   .brand-name { max-width: 32vw; font-size: var(--pw-size-base); }
@@ -788,6 +835,7 @@ main:focus { outline: none; }
   .list tr.is-onair, .list tr.is-onair:hover { background: var(--pw-danger-bg); }
   .dtmf { display: inline; margin-left: var(--pw-space-2); }
   .foot-inner { justify-content: center; }
+  .foot-brands { justify-content: center; }
   .foot-text { text-align: center; }
 }
 
