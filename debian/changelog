@@ -1,3 +1,9 @@
+xlx-observatory (0.4.1-1) UNRELEASED; urgency=medium
+
+  * Add new style
+
+ -- Helium <jason@mfamily.org>  Sat, 28 Nov 2026 21:56:33 -0500
+
 xlx-observatory (0.4.0-1) stable; urgency=medium
 
   * New LOGO_PATH setting: your own image in place of the header's radio

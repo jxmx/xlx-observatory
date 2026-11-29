@@ -2,7 +2,7 @@
 # Build, test and Debian packaging helpers.
 #
 PKGNAME = xlx-observatory
-RELVER = 0.4.0
+RELVER = 0.4.1
 DEBVER = 1
 RELPLAT ?= deb$(shell lsb_release -rs 2> /dev/null)
 CLVER := $(shell dpkg-parsechangelog -S Version 2> /dev/null)

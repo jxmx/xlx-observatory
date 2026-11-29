@@ -5,8 +5,8 @@
   <div class="panel-head">
     <h1>Last heard</h1>
     <form class="filters" method="get" action="./" role="search">
-      <input type="search" name="call" value="{{.Call}}" placeholder="Callsign" aria-label="Filter by callsign" autocomplete="off" spellcheck="false">
-      <input type="search" name="module" value="{{.Module}}" placeholder="Module" aria-label="Filter by module" autocomplete="off" maxlength="1" class="short">
+      <label class="filter-field">Callsign<input type="search" name="call" value="{{.Call}}" placeholder="e.g. N8EI" autocomplete="off" spellcheck="false"></label>
+      <label class="filter-field short">Module<input type="search" name="module" value="{{.Module}}" placeholder="A" autocomplete="off" maxlength="1" class="short"></label>
       <button type="submit">Filter</button>
       {{if .Filtered}}<a class="clear" href="./">Clear</a>{{end}}
     </form>

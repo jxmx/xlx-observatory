@@ -46,10 +46,10 @@ It runs as the system user `xlx-observatory` and needs to read
 `/var/log/xlxd.xml`, `/run/xlxd/xlxd.pid` and `/etc/xlxd/xlxd.interlink`.
 All are world-readable in the xlxd package.
 
-## Your own logo
+## Your own reflector logo
 
-The radio mark at the top left, next to the reflector name, can be your
-own image:
+XLX Observatory's product mark remains in the header. The reflector identity
+next to it can use your own image:
 
 1. Copy it into `/etc/xlx-observatory`, e.g. `logo.png`. PNG, JPEG, GIF,
    WebP and SVG work, up to 1 MB. The service can't read files in
@@ -64,7 +64,11 @@ tall image can't push the header out of line (on phones the box is
 sharp edges on high-resolution screens, make the image up to twice the
 box (440 × 112) or use SVG. To change it later, replace the file and
 reload the page; no restart is needed. If the file is missing, too big
-or not an image type, the built-in mark is shown instead.
+or not an image type, the reflector name is shown without an image.
+
+The dashboard vendors the Packet Warriors Carbon & Signal design tokens, XLX
+Observatory artwork, and IBM Plex webfonts in the Go binary. No CDN or other
+third-party asset host is contacted to render the interface.
 
 ## Moving from the PHP dashboard
 

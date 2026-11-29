@@ -1,24 +1,38 @@
 {{define "layout"}}<!doctype html>
-<html lang="en">
+<html lang="en" data-pw-product="packet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{{.Reflector}} · {{.Title}}</title>
-<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="icon" href="static/logos/xlx-observatory-icon.svg" type="image/svg+xml">
+<link rel="preload" href="static/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.pwTheme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="static/css/pw-tokens.css?v={{.AppVersion}}">
+<link rel="stylesheet" href="static/css/pw-fonts.css?v={{.AppVersion}}">
 <link rel="stylesheet" href="static/style.css?v={{.AppVersion}}">
 <script src="static/app.js?v={{.AppVersion}}" defer></script>
 <noscript><meta http-equiv="refresh" content="30"></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="app">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="./">
-      {{if .Logo}}<img class="brand-logo" src="logo?v={{.Logo}}" alt="">{{else}}<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4"/><path d="M8.5 8.5a10.6 10.6 0 0 0 0 15M23.5 8.5a10.6 10.6 0 0 1 0 15M4.3 4.3a16.5 16.5 0 0 0 0 23.4M27.7 4.3a16.5 16.5 0 0 1 0 23.4"/></svg>{{end}}
-      <span class="brand-text"><span class="brand-name">{{.Reflector}}</span><span class="brand-sub">Multiprotocol reflector</span></span>
-    </a>
+    <div class="identity">
+      <a class="product-brand" href="./" aria-label="XLX Observatory home">
+        <span class="product-symbol" aria-hidden="true">
+          <img class="product-symbol-light" src="static/logos/xlx-observatory-flat-light.svg" alt="">
+          <img class="product-symbol-dark" src="static/logos/xlx-observatory-flat-dark.svg" alt="">
+        </span>
+        <span class="product-wordmark"><b>XLX</b> OBSERVATORY</span>
+      </a>
+      <span class="identity-rule" aria-hidden="true"></span>
+      <a class="brand" href="./">
+        {{if .Logo}}<img class="brand-logo" src="logo?v={{.Logo}}" alt="">{{end}}
+        <span class="brand-text"><span class="brand-label">Reflector</span><span class="brand-name">{{.Reflector}}</span></span>
+      </a>
+    </div>
     <div class="top-end">
     <dl class="facts">
       {{if .Version}}<div><dt>XLXD version</dt><dd>{{.Version}}</dd></div>{{end}}
@@ -48,17 +62,20 @@
   </div>
 </div>
 {{end}}
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 {{if .Error}}<p class="alert">{{.Error}}</p>{{end}}
 {{template "content" .}}
 </main>
 </div>
 <footer class="foot">
   <div class="wrap foot-inner">
-    <a href="https://github.com/jxmx/xlx-observatory" target="_blank" rel="noopener"><img class="foot-logo" src="static/firefly-logo.webp" width="150" height="100" alt="Firefly"></a>
+    <a class="pw-brand" href="https://www.packetwarriors.com/" target="_blank" rel="noopener" aria-label="Packet Warriors">
+      <svg class="pw-symbol" viewBox="0 0 150 120" aria-hidden="true" focusable="false"><path fill="#C12735" d="M12 49L49 12H94L70 36H58L45 49ZM138 71L101 108H56L80 84H92L105 71Z"/><path d="M24 94L57 61H82L49 94ZM68 53L101 20H126L93 53Z"/></svg>
+      <span><b>PACKET</b>WARRIORS</span>
+    </a>
     <div class="foot-text">
       <p><span id="tz">Times are in UTC.</span></p>
-      <p>{{if .Contact}}<a href="mailto:{{.Contact}}">{{.Contact}}</a> · {{end}}xlx-observatory {{.AppVersion}}</p>
+      <p>{{if .Contact}}<a href="mailto:{{.Contact}}">{{.Contact}}</a> · {{end}}<a href="https://github.com/jxmx/xlx-observatory" target="_blank" rel="noopener">xlx-observatory {{.AppVersion}}</a></p>
     </div>
   </div>
 </footer>

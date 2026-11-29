@@ -37,7 +37,7 @@
   // Light and dark. The page follows the browser's setting until the
   // visitor picks the other one with the header button; picking the
   // browser's own setting again goes back to following it. The <head>
-  // sets data-theme before the first paint, so there's no flash.
+  // sets data-pw-theme before the first paint, so there's no flash.
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   const systemTheme = () => (systemDark.matches ? "dark" : "light");
 
@@ -49,16 +49,16 @@
   }
 
   function applyTheme() {
-    document.documentElement.dataset.theme = savedTheme() || systemTheme();
+    document.documentElement.dataset.pwTheme = savedTheme() || systemTheme();
   }
 
   function toggleTheme() {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    const next = document.documentElement.dataset.pwTheme === "dark" ? "light" : "dark";
     try {
       if (next === systemTheme()) localStorage.removeItem("theme");
       else localStorage.setItem("theme", next);
     } catch (e) { /* storage blocked: this page only */ }
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.pwTheme = next;
   }
 
   // The button is replaced on every live update, so listen on the document.
