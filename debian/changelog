@@ -1,3 +1,11 @@
+xlx-observatory (1.0.0-1) stable; urgency=medium
+
+  * Apply the Packet Warriors Carbon & Signal design system.
+  * Bundle the design tokens, XLX Observatory artwork and IBM Plex fonts
+    for fully self-hosted rendering.
+
+ -- Helium <jason@mfamily.org>  Sat, 28 Nov 2026 21:56:33 -0500
+
 xlx-observatory (0.4.0-1) stable; urgency=medium
 
   * New LOGO_PATH setting: your own image in place of the header's radio
