@@ -66,6 +66,30 @@ box (440 × 112) or use SVG. To change it later, replace the file and
 reload the page; no restart is needed. If the file is missing, too big
 or not an image type, the reflector name is shown without an image.
 
+## Your own header logo, name and colors
+
+The top left of every page shows the XLX Observatory symbol and name.
+You can put your own there. The XLX Observatory and Packet Warriors
+marks stay in the footer either way.
+
+- `HEADER_LOGO_PATH=/etc/xlx-observatory/header-logo.svg` in `[Page]`
+  replaces the symbol. The same image types, 1 MB limit and file rules
+  apply as for `LOGO_PATH`; it is shrunk to fit 160 × 40 pixels
+  (110 × 34 on phones). One image serves both light and dark themes, so
+  choose one that reads on both.
+- `HEADER_NAME=Example Radio Club` replaces the XLX OBSERVATORY wordmark.
+
+Restart after changing either setting. To change the image later,
+replace the file and reload the page.
+
+For colors, edit `/etc/xlx-observatory/custom.css`. It is loaded after
+the built-in styles and, as installed, changes nothing. It lists every
+color the pages use, for both light and dark, with what each one
+colors, plus a worked example. Uncomment the lines you want and reload
+the page; no restart is needed. `CUSTOM_CSS_PATH` points somewhere
+else, or leave it empty to turn it off. dpkg keeps your edits on
+upgrade.
+
 The dashboard vendors the Packet Warriors Carbon & Signal design tokens, XLX
 Observatory artwork, and IBM Plex webfonts in the Go binary. No CDN or other
 third-party asset host is contacted to render the interface.

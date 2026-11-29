@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="static/css/pw-tokens.css?v={{.AppVersion}}">
 <link rel="stylesheet" href="static/css/pw-fonts.css?v={{.AppVersion}}">
 <link rel="stylesheet" href="static/style.css?v={{.AppVersion}}">
+{{if .CustomCSS}}<link rel="stylesheet" href="custom.css?v={{.CustomCSS}}">{{end}}
 <script src="static/app.js?v={{.AppVersion}}" defer></script>
 <noscript><meta http-equiv="refresh" content="30"></noscript>
 </head>
@@ -20,12 +21,12 @@
 <header class="top">
   <div class="wrap top-inner">
     <div class="identity">
-      <a class="product-brand" href="./" aria-label="XLX Observatory home">
-        <span class="product-symbol" aria-hidden="true">
+      <a class="product-brand" href="./" aria-label="{{if .HeaderName}}{{.HeaderName}}{{else}}XLX Observatory{{end}} home">
+        {{if .HeaderLogo}}<img class="header-logo" src="header-logo?v={{.HeaderLogo}}" alt="">{{else}}<span class="product-symbol" aria-hidden="true">
           <img class="product-symbol-light" src="static/logos/xlx-observatory-flat-light.svg" alt="">
           <img class="product-symbol-dark" src="static/logos/xlx-observatory-flat-dark.svg" alt="">
-        </span>
-        <span class="product-wordmark"><b>XLX</b> OBSERVATORY</span>
+        </span>{{end}}
+        {{if .HeaderName}}<span class="product-wordmark header-name">{{.HeaderName}}</span>{{else}}<span class="product-wordmark"><b>XLX</b> OBSERVATORY</span>{{end}}
       </a>
       <span class="identity-rule" aria-hidden="true"></span>
       <a class="brand" href="./">
@@ -69,10 +70,19 @@
 </div>
 <footer class="foot">
   <div class="wrap foot-inner">
+    <div class="foot-brands">
     <a class="pw-brand" href="https://www.packetwarriors.com/" target="_blank" rel="noopener" aria-label="Packet Warriors">
       <svg class="pw-symbol" viewBox="0 0 150 120" aria-hidden="true" focusable="false"><path fill="#C12735" d="M12 49L49 12H94L70 36H58L45 49ZM138 71L101 108H56L80 84H92L105 71Z"/><path d="M24 94L57 61H82L49 94ZM68 53L101 20H126L93 53Z"/></svg>
       <span><b>PACKET</b>WARRIORS</span>
     </a>
+    <a class="xo-brand" href="https://github.com/jxmx/xlx-observatory" target="_blank" rel="noopener" aria-label="XLX Observatory">
+      <span class="product-symbol xo-symbol" aria-hidden="true">
+        <img class="product-symbol-light" src="static/logos/xlx-observatory-flat-light.svg" alt="">
+        <img class="product-symbol-dark" src="static/logos/xlx-observatory-flat-dark.svg" alt="">
+      </span>
+      <span><b>XLX</b> OBSERVATORY</span>
+    </a>
+    </div>
     <div class="foot-text">
       <p><span id="tz">Times are in UTC.</span></p>
       <p>{{if .Contact}}<a href="mailto:{{.Contact}}">{{.Contact}}</a> · {{end}}<a href="https://github.com/jxmx/xlx-observatory" target="_blank" rel="noopener">xlx-observatory {{.AppVersion}}</a></p>
