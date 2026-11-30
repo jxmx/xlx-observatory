@@ -18,7 +18,7 @@
     {{range .Stations}}
     <tr{{if .OnAir}} class="is-onair"{{end}}>
       <td class="num" data-label="#">{{if .OnAir}}<span class="tx" title="On air">TX</span>{{else}}{{.N}}{{end}}</td>
-      <td class="call" data-label="Callsign">{{flag .Callsign}}<a href="https://www.qrz.com/db/{{.Callsign}}" target="_blank" rel="noopener">{{.Callsign}}</a> <a class="aprs" href="https://aprs.fi/{{.Callsign}}" target="_blank" rel="noopener" title="{{.Callsign}} on aprs.fi">APRS</a></td>
+      <td class="call" data-label="Callsign">{{flag .Callsign}}<a href="https://www.qrz.com/db/{{.Callsign}}" target="_blank" rel="noopener">{{.Callsign}}</a></td>
       <td data-label="Suffix">{{.Suffix}}</td>
       <td data-label="Via">{{.ViaNode}}{{if .Peer}} <span class="muted">/ {{.Peer}}</span>{{end}}</td>
       <td data-label="Last heard" data-tz="UTC">{{ts .LastHeard}}</td>

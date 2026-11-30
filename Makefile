@@ -2,7 +2,7 @@
 # Build, test and Debian packaging helpers.
 #
 PKGNAME = xlx-observatory
-RELVER = 1.0
+RELVER = 1.1
 DEBVER = 1
 RELPLAT ?= deb$(shell lsb_release -rs 2> /dev/null)
 CLVER := $(shell dpkg-parsechangelog -S Version 2> /dev/null)
@@ -40,6 +40,10 @@ debclean:
 	rm -rf debian/$(PKGNAME) debian/.debhelper debian/.gocache debian/.gopath build
 	rm -f debian/files debian/debhelper-build-stamp
 	rm -f debian/*.substvars debian/*.debhelper debian/*.debhelper.log
+
+debchange:
+	debchange -v $(RELVER)-$(DEBVER)
+	debchange -r
 
 # Build the package locally in the builder image with Podman (no publishing).
 podman-deb:

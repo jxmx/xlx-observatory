@@ -394,7 +394,7 @@ main:focus { outline: none; }
 
 @media (min-width: 1100px) {
   .users-layout {
-    grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
     align-items: start;
   }
 }
@@ -598,22 +598,6 @@ main:focus { outline: none; }
   border-radius: 2px;
   vertical-align: -2px;
 }
-
-.aprs {
-  margin-left: .35rem;
-  padding: .1rem .3rem;
-  border: 1px solid var(--pw-border);
-  border-radius: var(--pw-radius);
-  color: var(--pw-muted) !important;
-  font-family: var(--pw-font);
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-decoration: none;
-  vertical-align: 1px;
-}
-
-.aprs:hover { border-color: var(--pw-control-border); color: var(--pw-text) !important; }
 
 .mod,
 .proto,
